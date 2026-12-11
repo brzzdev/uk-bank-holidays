@@ -301,12 +301,16 @@ fn main() {
             };
             let today = clock_today();
             let home = env::home_dir();
-            if let Err(error) = open_window(options, cx, |window, cx| {
+            let window = open_window(options, cx, move |window, cx| {
                 cx.new(|cx| BankHolidays::new(today, home, window, cx))
-            }) {
-                eprintln!("bank-holidays-app: couldn't open a window: {error}");
-                process::exit(1);
-            }
+            });
+            cx.spawn(async move |_| {
+                if let Err(error) = window.await {
+                    eprintln!("bank-holidays-app: couldn't open a window: {error}");
+                    process::exit(1);
+                }
+            })
+            .detach();
         });
 }
 
