@@ -21,3 +21,7 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 
 Findings from investigating a question go in `docs/research/`, one file per question, styled like
 the ADRs. Cite files, not line numbers — line numbers rot the moment the code moves.
+
+### VM testing
+
+Before checking the app in a tart VM, read `docs/agents/vm-testing.md`.
